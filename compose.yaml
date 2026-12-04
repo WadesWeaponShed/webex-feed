@@ -1,0 +1,15 @@
+services:
+  updater:
+    build: .
+    environment:
+      FEED_DIR: /feeds
+    volumes:
+      - ./feeds:/feeds
+    restart: unless-stopped
+  server:
+    image: nginx:alpine
+    ports:
+      - '127.0.0.1:8080:80'
+    volumes:
+      - ./feeds:/usr/share/nginx/html:ro
+    restart: unless-stopped
